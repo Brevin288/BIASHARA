@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brevin Premium Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0a0a0a;
+    color:#fff;
+}
+
+/* NAVIGATION */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:#000;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    border-bottom:1px solid #D4AF37;
+}
+
+nav h2{
+    color:#D4AF37;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li a{
+    color:#fff;
+    text-decoration:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#D4AF37;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 10%;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle, #D4AF37 1px, transparent 1px);
+    background-size:50px 50px;
+    animation:moveParticles 20s linear infinite;
+    opacity:0.05;
+}
+
+@keyframes moveParticles{
+    from{transform:translate(0,0);}
+    to{transform:translate(-200px,-200px);}
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:45px;
+    color:#D4AF37;
+    margin-bottom:20px;
+}
+
+.hero p{
+    margin-bottom:30px;
+}
+
+.gold-btn{
+    padding:12px 30px;
+    border:1px solid #D4AF37;
+    background:transparent;
+    color:#D4AF37;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.gold-btn:hover{
+    background:#D4AF37;
+    color:#000;
+}
+
+/* PRODUCTS */
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+    color:#D4AF37;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.product-card{
+    background:#111;
+    border:1px solid #D4AF37;
+    padding:15px;
+    transition:0.3s;
+}
+
+.product-card img{
+    width:100%;
+    transition:0.3s;
+}
+
+.product-card:hover img{
+    transform:scale(1.05);
+}
+
+.price{
+    color:#D4AF37;
+    margin:10px 0;
+}
+
+.whatsapp-btn{
+    background:#25D366;
+    border:none;
+    padding:10px;
+    width:100%;
+    color:#fff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* DELIVERY */
+.delivery-box{
+    border:1px solid #D4AF37;
+    padding:30px;
+    text-align:center;
+}
+
+/* TESTIMONIALS */
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.testimonial{
+    border:1px solid #D4AF37;
+    padding:20px;
+}
+
+/* CONTACT */
+.contact form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    max-width:500px;
+    margin:auto;
+}
+
+input, textarea{
+    padding:10px;
+    background:#111;
+    border:1px solid #D4AF37;
+    color:#fff;
+}
+
+button{
+    padding:10px;
+    border:none;
+    cursor:pointer;
+}
+
+/* FLOATING WHATSAPP */
+.floating-whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#25D366;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-size:30px;
+    text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>Brevin Premium Store</h2>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#products">Products</a></li>
+<li><a href="#delivery">Delivery</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Brevin Premium Store</h1>
+<p>Quality Products. Affordable Prices. Delivered Nationwide.</p>
+<button class="gold-btn">Shop Now</button>
+</div>
+</section>
+
+<section id="products">
+<h2 class="section-title">Featured Products</h2>
+<div class="products">
+
+<div class="product-card">
+<img src="product1.jpg" alt="">
+<h3>Product Name</h3>
+<p class="price">Ksh 1,499</p>
+<button class="whatsapp-btn">Order on WhatsApp</button>
+</div>
+
+<div class="product-card">
+<img src="product2.jpg" alt="">
+<h3>Product Name</h3>
+<p class="price">Ksh 2,199</p>
+<button class="whatsapp-btn">Order on WhatsApp</button>
+</div>
+
+</div>
+</section>
+
+<section id="delivery">
+<h2 class="section-title">Delivery Fees</h2>
+<div class="delivery-box">
+<p>Nairobi – Ksh 150</p>
+<p>Major Towns – Ksh 250</p>
+<p>Other Regions – Ksh 350</p>
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Testimonials</h2>
+<div class="testimonials">
+<div class="testimonial">
+<p>⭐⭐⭐⭐⭐</p>
+<p>Very fast delivery and genuine products!</p>
+</div>
+<div class="testimonial">
+<p>⭐⭐⭐⭐⭐</p>
+<p>Affordable and reliable service.</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="section-title">Contact Us</h2>
+<form>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea placeholder="Your Message"></textarea>
+<button class="gold-btn">Send Message</button>
+</form>
+</section>
+
+<a href="https://wa.me/2547XXXXXXXX" class="floating-whatsapp">💬</a>
+
+</body>
+</html>
